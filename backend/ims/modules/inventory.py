@@ -853,4 +853,4 @@ async def assets_summary_pdf(request: Request, status: Optional[str] = None, aut
     enriched = [await _enrich_asset(a) for a in docs]
     employees = len({(a.get("assigned_to_user_id") or a.get("assigned_to") or "").lower() for a in enriched})
     return Response(content=build_assets_summary_pdf(enriched, employees), media_type="application/pdf",
-                    headers={"Content-Disposition": 'inline; filename="assigned-assets-register.pdf"'})
+        headers={"Content-Disposition": 'inline; filename="assigned-assets-register.pdf"'})

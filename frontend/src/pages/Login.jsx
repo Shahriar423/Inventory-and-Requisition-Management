@@ -152,6 +152,31 @@ function InventoryScene() {
   );
 }
 
+
+// Soft "neumorphic" email / password fields and Login button (light, raised and pressed-in look).
+const NEU_CSS = `
+.nm-pane{background:#E9EEF5}
+.nm-label{display:block;font-size:13px;font-weight:600;color:#1D6FDB;margin:0 0 8px 6px}
+.nm-box{position:relative;display:flex;align-items:center;gap:12px;height:58px;padding:0 18px;border-radius:20px;background:#E9EEF5}
+/* the pressed-in shadow is painted ABOVE the input (pointer-events none), so browser autofill colouring can't flatten it */
+.nm-box::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 6px 6px 12px #C7CFDC,inset -6px -6px 12px #FFFFFF;transition:box-shadow .25s}
+.nm-box:focus-within::after{box-shadow:inset 7px 7px 14px #BEC7D6,inset -7px -7px 14px #FFFFFF,0 0 0 2px rgba(29,111,219,.28)}
+.nm-box input{flex:1;min-width:0;height:100%;background:transparent;border:none;outline:none;color:#475569;font-size:15px}
+.nm-box input::placeholder{color:#94A3B8}
+.nm-box input:-webkit-autofill{-webkit-text-fill-color:#475569;transition:background-color 9999s ease-in-out 0s;box-shadow:0 0 0 1000px #E9EEF5 inset}
+.nm-ico{color:#1E293B;flex-shrink:0}
+.nm-eye{flex-shrink:0;padding:4px;border-radius:8px;color:#64748B;transition:color .2s}
+.nm-eye:hover{color:#1D6FDB}
+.nm-btn{width:100%;height:58px;border:none;border-radius:22px;background:#E9EEF5;color:#1D6FDB;font-size:17px;font-weight:800;letter-spacing:.04em;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:8px 8px 18px #C5CDDB,-8px -8px 18px #FFFFFF;transition:box-shadow .2s,transform .2s}
+.nm-btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:10px 10px 22px #BEC7D6,-10px -10px 22px #FFFFFF}
+.nm-btn:active:not(:disabled){transform:none;box-shadow:inset 6px 6px 12px #C7CFDC,inset -6px -6px 12px #FFFFFF}
+.nm-btn:disabled{opacity:.6;cursor:not-allowed}
+@media (prefers-reduced-motion: reduce){.nm-box::after,.nm-btn,.nm-eye{transition:none}}
+`;
+
 export default function Login() {
   const { login, formatApiErrorDetail } = useAuth();
   const navigate = useNavigate();
@@ -179,12 +204,9 @@ export default function Login() {
     }
   };
 
-  const inputCls =
-    "w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 " +
-    "focus:bg-white focus:border-[#E11D2E] focus:ring-4 focus:ring-red-500/10 outline-none transition";
-
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#F5F7F9] to-[#E6EBF0] flex flex-col">
+      <style>{NEU_CSS}</style>
       {/* Header: exact brand logo, flush left */}
       <header className="bg-white border-b border-slate-200">
         <div className="px-5 sm:px-10 py-2.5 inline-flex flex-col items-start">
@@ -224,7 +246,7 @@ export default function Login() {
           </div>
 
           {/* Right: sign-in form */}
-          <form onSubmit={submit} className="w-full p-8 sm:p-12 flex flex-col justify-center" data-testid="login-form">
+          <form onSubmit={submit} className="nm-pane w-full p-8 sm:p-12 flex flex-col justify-center" data-testid="login-form">
             <h1 className="font-head text-3xl font-bold text-slate-900">Welcome back</h1>
             <p className="text-slate-500 text-sm mt-1.5 mb-8">Sign in to your Requisition &amp; Inventory dashboard</p>
 
@@ -234,35 +256,33 @@ export default function Login() {
               </div>
             )}
 
-            <label className="block text-sm font-semibold text-slate-700 mb-1.5">Email</label>
-            <div className="relative mb-5">
-              <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+            <label className="nm-label">Email Address</label>
+            <div className="nm-box mb-6">
+              <Mail size={20} className="nm-ico" />
               <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username"
-                data-testid="login-email" className={inputCls} placeholder="you@company.com" />
+                data-testid="login-email" placeholder="you@company.com" />
             </div>
 
-            <label className="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
-            <div className="relative mb-7">
-              <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+            <label className="nm-label">Password</label>
+            <div className="nm-box mb-8">
+              <Lock size={20} className="nm-ico" />
               <input type={showPw ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} required
-                autoComplete="current-password" data-testid="login-password" className={`${inputCls} pr-12`} placeholder="••••••••" />
-              <button type="button" onClick={() => setShowPw((v) => !v)} aria-label={showPw ? "Hide password" : "Show password"}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
-                {showPw ? <EyeOff size={18} /> : <Eye size={18} />}
+                autoComplete="current-password" data-testid="login-password" placeholder="••••••••" />
+              <button type="button" onClick={() => setShowPw((v) => !v)} aria-label={showPw ? "Hide password" : "Show password"} className="nm-eye">
+                {showPw ? <EyeOff size={19} /> : <Eye size={19} />}
               </button>
             </div>
 
-            <button type="submit" disabled={loading} data-testid="login-submit"
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#C4172A] hover:from-[#C4172A] hover:to-[#A91224] text-white font-bold text-base shadow-lg shadow-red-500/25 transition flex items-center justify-center gap-2 disabled:opacity-60">
+            <button type="submit" disabled={loading} data-testid="login-submit" className="nm-btn">
               {loading && <Loader2 size={18} className="animate-spin" />}
-              {loading ? "Signing in…" : "Login"}
+              {loading ? "SIGNING IN…" : "LOGIN"}
             </button>
 
             <p className="mt-6 text-center text-sm text-slate-600" data-testid="login-forgot-hint">
               <b className="font-semibold text-[#E11D2E]">Forgot your password?</b> Please contact the IT Team.
             </p>
             <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-slate-400 font-mono">
-              <ShieldCheck size={14} /> Secure Sign-in  ·  IRM v1.0
+              <ShieldCheck size={14} /> Secure Sign-in · IRM v1.0
             </p>
           </form>
         </div>
