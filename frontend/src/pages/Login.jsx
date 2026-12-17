@@ -247,7 +247,7 @@ export default function Login() {
 
           {/* Right: sign-in form */}
           <form onSubmit={submit} className="nm-pane w-full p-8 sm:p-12 flex flex-col justify-center" data-testid="login-form">
-            <h1 className="font-head text-3xl font-bold text-slate-900">Welcome back</h1>
+            <h1 className="font-head text-3xl font-bold text-slate-900">Welcome back in 2026</h1>
             <p className="text-slate-500 text-sm mt-1.5 mb-8">Sign in to your Requisition &amp; Inventory dashboard</p>
 
             {error && (
