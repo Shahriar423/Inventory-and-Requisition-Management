@@ -13,7 +13,7 @@ const ICONS = { LayoutDashboard, ClipboardList, Boxes, ShoppingCart, Handshake, 
 function PrimitekSidebarLogo() {
   return (
     <div className="flex items-center gap-2.5">
-      <div className="relative flex items-center justify-center p-1 bg-white rounded-lg shadow-sm shrink-0">
+      <div className="relative flex items-center justify-center p-1 bg-white rounded-lg border border-violet-200 shadow-[0_2px_10px_-2px_rgba(139,92,246,0.45)] shrink-0">
         <svg width="26" height="26" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M50 5 L90 28 L90 72 L50 95 L10 72 L10 28 Z" stroke="#000000" strokeWidth="8" fill="none" />
           <path d="M50 12 L83 31 L83 69 L50 88 L17 69 L17 31 Z" stroke="#000000" strokeWidth="4" fill="none" />
@@ -24,10 +24,10 @@ function PrimitekSidebarLogo() {
         </svg>
       </div>
       <div>
-        <div className="text-white font-head font-extrabold text-base tracking-tight leading-none">
+        <div className="text-[#1a0845] font-head font-extrabold text-base tracking-tight leading-none">
           Primi<span className="text-[#E31E24]">tek</span> Group
         </div>
-        <div className="text-violet-200/60 text-[10px] mt-1 font-medium">Inventory &amp; Requisition</div>
+        <div className="text-violet-700 text-[10px] mt-1 font-semibold">Inventory &amp; Requisition</div>
       </div>
     </div>
   );
@@ -45,12 +45,12 @@ function Group({ group, forceOpen = false }) {
       <button
         data-testid={`sidebar-group-${group.group.toLowerCase()}`}
         onClick={() => setOpen((o) => !o)}
-        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors duration-150 ${
-          groupActive ? "text-white" : "text-violet-100/80 hover:text-white hover:bg-white/[0.06]"
+        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-bold transition-colors duration-150 ${
+          groupActive ? "text-[#1a0845]" : "text-[#25104f] hover:text-[#1a0845] hover:bg-violet-600/10"
         }`}
       >
         <span className="flex items-center gap-3">
-          <Icon size={18} className={groupActive ? "text-white drop-shadow-[0_0_8px_rgba(196,160,255,0.9)]" : "text-violet-200/70"} />
+          <Icon size={18} className={groupActive ? "text-violet-700 drop-shadow-[0_0_8px_rgba(124,58,237,0.7)]" : "text-violet-600"} />
           {group.group}
         </span>
         <span className="flex items-center gap-2">
@@ -58,7 +58,7 @@ function Group({ group, forceOpen = false }) {
         </span>
       </button>
       {open && (
-        <div className="mt-1 ml-3 pl-4 border-l border-violet-300/15 space-y-0.5">
+        <div className="mt-1 ml-3 pl-4 border-l-2 border-violet-500/30 space-y-0.5">
           {group.items.map((it) => (
             <NavLink
               key={it.key}
@@ -69,8 +69,8 @@ function Group({ group, forceOpen = false }) {
               className={({ isActive }) =>
                 `block px-3 py-2 rounded-lg text-sm transition-colors duration-150 ${
                   isActive
-                    ? "bg-gradient-to-r from-violet-500/50 to-fuchsia-500/20 border border-white/15 text-white font-semibold shadow-[0_0_18px_-4px_rgba(168,85,247,0.8)]"
-                    : "border border-transparent text-violet-200/65 hover:text-white hover:bg-white/[0.06]"
+                    ? "bg-gradient-to-r from-violet-500 to-fuchsia-500 border border-white/60 text-white font-semibold shadow-[0_6px_20px_-4px_rgba(139,92,246,0.7),0_0_16px_rgba(167,139,250,0.55)]"
+                    : "border border-transparent font-semibold text-[#2a1260] hover:text-[#1a0845] hover:bg-violet-600/10"
                 }`
               }
             >
@@ -111,17 +111,17 @@ export default function Sidebar({ open = false, onClose = () => {}, isDesktop = 
         id="app-sidebar"
         aria-hidden={!open}
         data-testid="sidebar"
-        style={{ width, background: "linear-gradient(165deg,#1b1040 0%,#120a2e 42%,#2b1670 100%)" }}
-        className={`fixed inset-y-0 left-0 max-w-[85vw] overflow-hidden flex flex-col sidebar-scroll transition-transform duration-300 ease-in-out rounded-r-[28px] border-r-2 border-white/50 shadow-[0_0_0_1px_rgba(255,255,255,0.25),0_0_28px_4px_rgba(255,255,255,0.35),0_0_70px_8px_rgba(167,139,250,0.55),inset_0_0_36px_rgba(255,255,255,0.12),inset_-2px_0_14px_rgba(255,255,255,0.35)] ${
+        style={{ width, background: "linear-gradient(165deg,#efe6ff 0%,#dccffb 45%,#c8b4f3 100%)" }}
+        className={`fixed inset-y-0 left-0 max-w-[85vw] overflow-hidden flex flex-col sidebar-scroll transition-transform duration-300 ease-in-out rounded-r-[28px] border-r border-white shadow-[0_0_0_1px_rgba(196,181,253,0.6),0_0_30px_2px_rgba(167,139,250,0.5),0_0_70px_6px_rgba(192,132,252,0.35),inset_0_0_30px_rgba(255,255,255,0.85)] ${
           isDesktop ? "z-30" : "z-50"
         } ${open ? "translate-x-0" : "-translate-x-full"}`}
       >
         {/* soft neon glows */}
-        <div className="pointer-events-none absolute -top-24 -left-20 h-64 w-64 rounded-full bg-violet-500/35 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-10 -right-24 h-72 w-72 rounded-full bg-fuchsia-600/25 blur-3xl" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-white to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-white/10 to-transparent" />
-        <div className="pointer-events-none absolute -top-10 left-1/2 h-40 w-72 -translate-x-1/2 rounded-full bg-white/20 blur-3xl" />
+        <div className="pointer-events-none absolute -top-24 -left-20 h-64 w-64 rounded-full bg-violet-400/35 blur-3xl" />
+        <div className="pointer-events-none absolute bottom-10 -right-24 h-72 w-72 rounded-full bg-fuchsia-400/30 blur-3xl" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-violet-300 to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-violet-300/20 to-transparent" />
+        <div className="pointer-events-none absolute -top-10 left-1/2 h-40 w-72 -translate-x-1/2 rounded-full bg-white/70 blur-3xl" />
 
         <div className="relative px-5 py-4 flex items-center justify-between">
           <PrimitekSidebarLogo />
@@ -130,7 +130,7 @@ export default function Sidebar({ open = false, onClose = () => {}, isDesktop = 
             onClick={onClose}
             aria-label="Close menu"
             data-testid="sidebar-close"
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-violet-100/80 hover:text-white hover:bg-white/10 transition-colors"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-violet-700 hover:text-violet-900 hover:bg-violet-600/10 transition-colors"
           >
             <X size={18} />
           </button>
@@ -138,42 +138,42 @@ export default function Sidebar({ open = false, onClose = () => {}, isDesktop = 
 
         {/* search */}
         <div className="relative px-4 pb-3">
-          <div className="flex items-center gap-2.5 h-11 px-4 rounded-full bg-white/[0.07] border border-white/15 backdrop-blur-md focus-within:border-violet-300/60 focus-within:shadow-[0_0_0_3px_rgba(167,139,250,0.18)] transition">
-            <Search size={16} className="text-white shrink-0" />
+          <div className="flex items-center gap-2.5 h-11 px-4 rounded-full bg-white/75 border border-violet-400/60 backdrop-blur-md shadow-[inset_0_1px_3px_rgba(139,92,246,0.12)] focus-within:border-violet-500/70 focus-within:shadow-[0_0_0_3px_rgba(167,139,250,0.28)] transition">
+            <Search size={16} className="text-violet-700 shrink-0" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search menu"
               aria-label="Search menu"
               data-testid="sidebar-search"
-              className="w-full bg-transparent outline-none text-sm text-white placeholder:text-violet-200/50"
+              className="w-full bg-transparent outline-none text-sm font-medium text-[#1a0845] placeholder:text-violet-600/80"
             />
             {q && (
-              <button type="button" onClick={() => setQ("")} aria-label="Clear search" className="text-violet-200/70 hover:text-white">
+              <button type="button" onClick={() => setQ("")} aria-label="Clear search" className="text-violet-400 hover:text-violet-700">
                 <X size={14} />
               </button>
             )}
           </div>
         </div>
 
-        <div className="relative mx-4 h-px bg-violet-300/15" />
+        <div className="relative mx-4 h-px bg-violet-500/30" />
 
         <nav className="relative flex-1 overflow-y-auto px-3 py-4 sidebar-scroll">
           {shown.map((g) => (
             <Group key={g.group} group={g} forceOpen={!!term} />
           ))}
           {term && shown.length === 0 && (
-            <div className="px-3 py-6 text-center text-sm text-violet-200/50">No menu item matches &ldquo;{q}&rdquo;</div>
+            <div className="px-3 py-6 text-center text-sm text-violet-500/60">No menu item matches &ldquo;{q}&rdquo;</div>
           )}
         </nav>
 
         {/* signed-in user */}
-        <div className="relative mx-4 h-px bg-violet-300/15" />
+        <div className="relative mx-4 h-px bg-violet-500/30" />
         <div className="relative px-5 py-3.5 flex items-center gap-3">
           <Avatar user={user} size={36} />
           <div className="min-w-0">
-            <div className="text-sm font-semibold text-white truncate">{user?.name}</div>
-            <div className="text-[11px] text-violet-200/55 truncate">IRM v1.0</div>
+            <div className="text-sm font-bold text-[#1a0845] truncate">{user?.name}</div>
+            <div className="text-[11px] font-medium text-violet-700 truncate">IRM v1.0</div>
           </div>
         </div>
       </aside>
